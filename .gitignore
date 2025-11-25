@@ -1,0 +1,23 @@
+# IDE 配置
+.idea/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 不上传本地 PyCharm 项目
+pythonProject/
+
+# 不上传数据集
+data/
+
+# 不上传 Node 前端依赖（自动安装）
+frontend/node_modules/
+
+# 不上传系统文件
+.DS_Store
+Thumbs.db
+
+# 不上传日志
+*.log

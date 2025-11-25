@@ -1,0 +1,7 @@
+# TrashNet 垃圾分类数据集配置
+path: F:/VariousProjects/trash-classification/trashnet_images
+train: F:/VariousProjects/trash-classification/trashnet_images
+val: F:/VariousProjects/trash-classification/trashnet_images
+
+nc: 6
+names: ['glass', 'paper', 'cardboard', 'plastic', 'metal', 'trash']

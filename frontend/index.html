@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>垃圾分类智能识别系统</title>
+  <meta name="description" content="基于深度学习的垃圾分类智能识别系统">
+</head>
+<body>
+<!-- 加载状态 -->
+<div id="app-loading">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">垃圾分类系统加载中...</div>
+  <div id="debug-info" style="margin-top: 20px; font-size: 14px; color: #ccc;"></div>
+</div>
+
+<!-- Vue 应用挂载点 -->
+<div id="app"></div>
+
+<script type="module" src="/src/main.js"></script>
+
+<script>
+  // 调试信息
+  const debugEl = document.getElementById('debug-info');
+
+  // 记录加载阶段
+  debugEl.textContent = 'HTML加载完成，等待Vue应用...';
+
+  // 当 Vue 应用加载完成后隐藏加载界面
+  window.addEventListener('DOMContentLoaded', function() {
+    debugEl.textContent += ' | DOM加载完成';
+  });
+
+  window.addEventListener('load', function() {
+    debugEl.textContent += ' | 页面完全加载';
+  });
+
+  // 10秒后如果还在加载状态，显示错误信息
+  setTimeout(() => {
+    const loadingElement = document.getElementById('app-loading');
+    if (loadingElement && loadingElement.style.display !== 'none') {
+      debugEl.textContent += ' | 加载超时，可能Vue应用启动失败';
+      debugEl.style.color = 'red';
+    }
+  }, 10000);
+</script>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+    background: #f5f7fa;
+  }
+
+  #app-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+
+  .loading-text {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+</body>
+</html>
